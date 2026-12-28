@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router'
+import { Skeleton } from '../../components/Skeleton'
 import { errorMessage } from '../../lib/api'
 import { firstName } from '../../lib/collab'
 import { colours, usePaths } from '../../lib/paths'
@@ -11,9 +12,10 @@ function Paths() {
     <>
       <h1 className="m-0 text-3xl">Career Roadmap</h1>
       <p className="muted m-0">Pick a path to open its mind map. The topics are our own outline; the list of paths is inspired by underratedcoder.com.</p>
-      {paths.isPending && <p className="muted m-0">Loading…</p>}
+      {paths.isPending && <p className="sr-only" role="status">Loading…</p>}
       {paths.error && <p role="alert" className="m-0 text-sm text-(--danger)">{errorMessage(paths.error)}</p>}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {paths.isPending && <Skeleton cards={6} />}
         {paths.data?.paths.map((p, i) => (
           <Link key={p.slug} to={`/roadmap/${p.slug}`} className="card flex items-stretch gap-4 text-(--ink) no-underline hover:border-(--me)">
             <span className="w-3 shrink-0 rounded-full" style={{ background: colours[i % colours.length] }} />

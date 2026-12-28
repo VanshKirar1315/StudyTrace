@@ -1,6 +1,7 @@
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router'
 import { useEffect } from 'react'
 import { Intro } from '../components/Intro'
+import { Skeleton } from '../components/Skeleton'
 import { AppShell } from '../components/layout/AppShell'
 import { AnalyticsPage } from '../features/analytics/AnalyticsPage'
 import { useAuth } from '../features/auth/AuthContext'
@@ -25,7 +26,12 @@ import { pages } from './pages'
 function Protected() {
   const { user, loading } = useAuth()
   const location = useLocation()
-  if (loading) return <p className="p-8 text-center" role="status">Loading… a sleeping server can take a minute.</p>
+  if (loading) return (
+    <div className="p-4">
+      <p className="muted text-center" role="status">Signing you in…</p>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"><Skeleton cards={6} /></div>
+    </div>
+  )
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
   return (
     <>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Skeleton } from '../../components/Skeleton'
 import { api, errorMessage } from '../../lib/api'
 import { hm, taskBody, useChange, useSummary, type Task } from '../../lib/study'
 import { useAuth } from '../auth/AuthContext'
@@ -28,11 +29,12 @@ export function Dashboard() {
         </div>
         <Link className="btn btn-main" to="/tasks">Add a task</Link>
       </div>
-      {isPending && <p className="muted" role="status">Loading your day…</p>}
+      {isPending && <p className="sr-only" role="status">Loading your day…</p>}
       {(error || change.error) && <p role="alert" className="m-0 text-sm text-(--danger)">{errorMessage(error || change.error)}</p>}
 
       <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))]">
         <TimerCard />
+        {isPending && <Skeleton cards={5} />}
         {data && (
           <>
             <section className={`${card} mint`}>
