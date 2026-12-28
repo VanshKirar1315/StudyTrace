@@ -1,0 +1,12 @@
+.rp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.rp-split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; }
+.rp-bars { display: flex; gap: 6px; }
+.rp-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; }
+.rp-pair { height: 150px; display: flex; align-items: flex-end; gap: 4px; }
+.rp-planned, .rp-studied { width: 14px; border-radius: 4px 4px 0 0; box-sizing: border-box; }
+.rp-planned { border: 2px solid #9085e9; }
+.rp-studied { background: #199e70; }
+.rp-track { height: 8px; border-radius: 4px; background: var(--soft); }
+.rp-track > div { height: 8px; border-radius: 4px; background: #9085e9; }
+.rp-row { border-top: 1px solid var(--line); padding-top: 10px; }
+@media (max-width: 900px) { .rp-split { grid-template-columns: 1fr; } .rp-planned, .rp-studied { width: 8px; } }

@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+/* Pastel light theme (default) and dark theme, taken from the approved design. */
+:root {
+  --bg: #f7f1fb; --card: #fffcff; --line: #b9a9cf; --ink: #2e2842; --mute: #665e7c;
+  --me: #6b54c6; --partner: #137259; --soft: #f0e9fa; --on: #ffffff; --danger: #b3261e;
+  --lav: #efeaff; --lav-line: #a796e8; --mint: #e4f6ee; --mint-line: #72bd9d;
+  --peach: #ffede4; --peach-line: #e3a281; --pink: #fdeef5; --pink-line: #dc9cbc;
+  --sky: #e9f2ff; --sky-line: #93b4e3; --active: #fffcff;
+}
+:root.dark {
+  --bg: #191919; --card: #202020; --line: #3a3a3a; --ink: #ececec; --mute: #a3a3a3;
+  --me: #5b93f3; --partner: #2dd4a7; --soft: #2a2a2a; --on: #101214; --danger: #ff8a80;
+  --lav: var(--card); --lav-line: var(--line); --mint: var(--card); --mint-line: var(--line);
+  --peach: var(--card); --peach-line: var(--line); --pink: var(--card); --pink-line: var(--line);
+  --sky: var(--card); --sky-line: var(--line); --active: #2c2c2c;
+}
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+h1, h2, .display { font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; }
+
+@layer components {
+  .card { border: 2px solid var(--line); background: var(--card); border-radius: 18px; padding: 20px;
+          box-shadow: 0 3px 10px rgb(40 25 80 / 0.1); min-width: 0; }
+  .card.lav { background: var(--lav); border-color: var(--lav-line); }
+  .card.mint { background: var(--mint); border-color: var(--mint-line); }
+  .card.peach { background: var(--peach); border-color: var(--peach-line); }
+  .card.pink { background: var(--pink); border-color: var(--pink-line); }
+  .card.sky { background: var(--sky); border-color: var(--sky-line); }
+  .btn { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--soft);
+         padding: 0 16px; font-weight: 500; font-size: 14px; cursor: pointer; display: inline-flex;
+         align-items: center; justify-content: center; gap: 8px; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn-main { background: var(--me); border-color: var(--me); color: var(--on); }
+  :root.dark .btn-main { background: #2468dd; border-color: #2468dd; color: #ffffff; }
+  .input { width: 100%; box-sizing: border-box; min-height: 44px; border-radius: 12px;
+           border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 14px; font-size: 14px; }
+  .muted { color: var(--mute); font-size: 13px; }
+}
+
+/* Dark theme keeps the cards neutral and puts the colour in the lettering. */
+:root.dark h1 { width: fit-content; color: transparent; background: linear-gradient(90deg, #8ab4ff, #c9a7ff 60%, #ffb8a0);
+                -webkit-background-clip: text; background-clip: text; }
+:root.dark .card :is(h2, h3) { color: #a9c7ff; }
+:root.dark .card.lav :is(h2, h3) { color: #c3b1ff; }
+:root.dark .card.mint :is(h2, h3) { color: #7fe3bd; }
+:root.dark .card.peach :is(h2, h3) { color: #ffba94; }
+:root.dark nav [aria-current='page'] svg { color: var(--me); }
+:root.dark .an-panel h2 { color: #c3b1ff; }
+:root.dark .an-bento > :nth-child(2) h2, :root.dark .an-bento > :nth-child(3) h2 { color: #7fe3bd; }
+:root.dark .an-bento > :nth-child(4) h2 { color: #ffba94; }
+:root.dark .an-bento > :nth-child(5) h2 { color: #ff9cc0; }
+
+/* Pages fill the screen down to the footer: the page grows, and its last block takes the spare height. */
+main.page { display: flex; flex-direction: column; }
+main.page > :last-child { flex: 1 0 auto; }
+main.page > .flex-col > :is(section, div, form):last-child { flex: 1 0 auto; }
+main.page > .flex-col > div.grid:last-child, main.page > .flex-col > [class*='split']:last-child { align-items: stretch; }
+
+/* The last block of a short list: fills the space and offers the next step. */
+.add-tile { display: flex; min-height: 120px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; border: 2px dashed var(--line); border-radius: 18px; padding: 20px; }

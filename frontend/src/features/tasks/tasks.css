@@ -1,0 +1,20 @@
+.tk-ring { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.tk-ring b { width: 48px; height: 48px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 13px; }
+.tk-count { border-radius: 999px; background: var(--card); color: var(--ink); padding: 0 8px; font-size: 12px; }
+.tk-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid; background: var(--card); color: var(--ink); cursor: pointer; font-size: 14px; }
+.tk-chip i { width: 10px; height: 10px; border-radius: 50%; }
+.tk-chip[aria-pressed='true'] { background: var(--soft); font-weight: 700; }
+.tk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--line); border-left-width: 6px; border-radius: 14px; background: var(--card); transition: transform .15s; }
+.tk-row:hover { transform: translateY(-2px); }
+.tk-check { width: 38px; height: 38px; flex: none; border-radius: 50%; border: 2px solid var(--line); background: transparent; color: transparent; display: grid; place-items: center; cursor: pointer; }
+.tk-check:hover { color: var(--mute); }
+.tk-check[aria-pressed='true'] { background: var(--partner); border-color: var(--partner); color: var(--on); animation: tk-pop .3s; }
+.tk-title { font-weight: 600; }
+.tk-row.done .tk-title { text-decoration: line-through; color: var(--mute); }
+.tk-bar { height: 5px; border-radius: 3px; background: var(--soft); margin-top: 6px; overflow: hidden; }
+.tk-bar > div { height: 100%; }
+.vp-mic { width: 64px; height: 64px; border-radius: 50% !important; padding: 0 !important; flex: none; }
+.vp-mic.on { animation: vp-ring 1.2s infinite; }
+@keyframes vp-ring { 0% { box-shadow: 0 0 0 0 var(--me); } 100% { box-shadow: 0 0 0 16px transparent; } }
+@keyframes tk-pop { 50% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .tk-row, .tk-row:hover { transition: none; transform: none; } .tk-check[aria-pressed='true'], .vp-mic.on { animation: none; } }

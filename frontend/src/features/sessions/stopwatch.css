@@ -1,0 +1,16 @@
+.sw { align-self: center; width: min(280px, 100%); }
+.sw svg { width: 100%; height: auto; display: block; }
+.sw-metal { fill: var(--mute); }
+.sw-case { fill: var(--soft); stroke: var(--mute); stroke-width: 6; }
+.sw.on .sw-case { stroke: var(--me); }
+.sw-face { fill: var(--card); }
+.sw-tick { stroke: var(--mute); stroke-width: 1; }
+.sw-tick.big { stroke: var(--ink); stroke-width: 2.5; }
+.sw-num { fill: var(--mute); font-size: 13px; text-anchor: middle; }
+.sw-sub { fill: none; stroke: var(--line); stroke-width: 2; }
+.sw-minute { stroke: var(--me); stroke-width: 2.5; stroke-linecap: round; }
+.sw-time { fill: var(--ink); font: 700 24px 'Space Grotesk', Inter, sans-serif; font-variant-numeric: tabular-nums; text-anchor: middle; }
+.sw-hand { stroke: var(--partner); stroke-width: 2.5; stroke-linecap: round; }
+.sw-pin { fill: var(--partner); }
+.ses-split { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .ses-split { grid-template-columns: 400px minmax(0, 1fr); } }

@@ -1,0 +1,17 @@
+/* The analytics page has its own layout: stat strip on top, then an uneven grid. */
+.an-panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+            display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.an-tile { border-top-width: 3px; border-radius: 14px; padding: 16px 20px; gap: 4px; }
+.an-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.an-bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.an-4 { grid-column: span 4; } .an-6 { grid-column: span 6; } .an-8 { grid-column: span 8; } .an-12 { grid-column: 1 / -1; }
+.an-range { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.an-range button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent;
+                   color: var(--mute); font-weight: 500; font-size: 14px; cursor: pointer; }
+.an-range button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.an-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 24px); grid-auto-columns: 24px;
+           grid-template-columns: 34px; gap: 5px; width: max-content; }
+.an-day { font-size: 11px; line-height: 24px; color: var(--mute); }
+.an-cell { border-radius: 4px; }
+.an-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+@media (max-width: 900px) { .an-tiles { grid-template-columns: repeat(2, 1fr); } .an-bento > * { grid-column: 1 / -1; } }

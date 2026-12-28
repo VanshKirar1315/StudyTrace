@@ -1,0 +1,15 @@
+/* One colour per type: a top edge and the type label. */
+.card.res { border-top-width: 4px; }
+.res-note { border-top-color: #a796e8; }
+.res-note .res-kind { color: #6b54c6; }
+.res-file { border-top-color: #e3a281; }
+.res-file .res-kind { color: #a4552d; }
+.res-link { border-top-color: #72bd9d; }
+.res-link .res-kind { color: #137259; }
+:root.dark .res-note { border-top-color: #c3b1ff; }
+:root.dark .res-note .res-kind { color: #c3b1ff; }
+:root.dark .res-file { border-top-color: #ffba94; }
+:root.dark .res-file .res-kind { color: #ffba94; }
+:root.dark .res-link { border-top-color: #7fe3bd; }
+:root.dark .res-link .res-kind { color: #7fe3bd; }
+:root.dark .card.res h2 { color: var(--ink); }
