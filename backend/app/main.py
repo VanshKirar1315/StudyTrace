@@ -71,6 +71,12 @@ def root():
     return RedirectResponse(first if first.startswith("http") else "/docs")
 
 
+@app.api_route("/ping", methods=["GET", "HEAD"], include_in_schema=False)
+def ping():
+    """For the uptime monitor that keeps a free host awake. It skips the database on purpose."""
+    return {"ok": True}
+
+
 @app.get("/api/v1/health", tags=["health"])
 def health(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
